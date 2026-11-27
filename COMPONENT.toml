@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-metabase"
+version = "0.1.0"
+category = "bi-analytics"
+description = "Metabase BI integration for SigmaOS"
