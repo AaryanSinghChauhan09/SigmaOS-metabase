@@ -5,8 +5,16 @@
 Part of [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma).
 
 ## Usage
-```bash
-sigmaos-metabase --help
+```sh
+usage: sigmaos-metabase <command> [args]
+commands:
+  collection add <name>
+  collections
+  question add <id> <name> <collection> <sql...>
+  question archive <id>
+  question restore <id>
+  list                            active questions
+  get <id>
 ```
 
 ## License
