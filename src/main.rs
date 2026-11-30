@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_metabase::{MetabaseManager, MetabaseQuestion}`.
 //! State persists as JSON under `$XDG_STATE_HOME/sigmaos/metabase.json`.
 
-use sigmaos_metabase::{MetabaseManager, MetabaseQuestion};
 use serde::{Deserialize, Serialize};
+use sigmaos_metabase::{MetabaseManager, MetabaseQuestion};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -20,7 +20,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -92,12 +94,17 @@ fn main() {
             }
             ("question", "add") => {
                 if args.len() < 6 {
-                    return Err("usage: sigmaos-metabase question add <id> <name> <collection> <sql...>".into());
+                    return Err(
+                        "usage: sigmaos-metabase question add <id> <name> <collection> <sql...>"
+                            .into(),
+                    );
                 }
                 let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
                 let q = MetabaseQuestion::new(id, &args[3], &args[5..].join(" "), &args[4])
                     .map_err(|e| e.to_string())?;
-                manager(&state).add_question(q.clone()).map_err(|e| e.to_string())?;
+                manager(&state)
+                    .add_question(q.clone())
+                    .map_err(|e| e.to_string())?;
                 state.questions.retain(|x| x.id != q.id);
                 state.questions.push(q);
                 save(&state)?;
@@ -105,12 +112,20 @@ fn main() {
             }
             ("question", "archive") | ("question", "restore") => {
                 if args.len() != 3 {
-                    return Err(format!("usage: sigmaos-metabase question {} <id>", args[1])).into();
+                    return Err(format!("usage: sigmaos-metabase question {} <id>", args[1]))
+                        .into();
                 }
                 let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
-                let q = state.questions.iter_mut().find(|q| q.id == id)
+                let q = state
+                    .questions
+                    .iter_mut()
+                    .find(|q| q.id == id)
                     .ok_or_else(|| format!("question {id} not found"))?;
-                if args[1] == "archive" { q.archive(); } else { q.restore(); }
+                if args[1] == "archive" {
+                    q.archive();
+                } else {
+                    q.restore();
+                }
                 save(&state)?;
                 println!("question {id} {}", args[1]);
             }

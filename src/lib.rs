@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Metabase integration: question and collection management.
 
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum MetabaseError {
@@ -25,11 +25,23 @@ pub struct MetabaseQuestion {
 
 impl MetabaseQuestion {
     pub fn new(id: u32, name: &str, query: &str, collection: &str) -> Result<Self, MetabaseError> {
-        if query.trim().is_empty() { return Err(MetabaseError::InvalidQuery("query cannot be empty".into())); }
-        Ok(Self { id, name: name.to_string(), query: query.to_string(), collection: collection.to_string(), is_archived: false })
+        if query.trim().is_empty() {
+            return Err(MetabaseError::InvalidQuery("query cannot be empty".into()));
+        }
+        Ok(Self {
+            id,
+            name: name.to_string(),
+            query: query.to_string(),
+            collection: collection.to_string(),
+            is_archived: false,
+        })
     }
-    pub fn archive(&mut self) { self.is_archived = true; }
-    pub fn restore(&mut self) { self.is_archived = false; }
+    pub fn archive(&mut self) {
+        self.is_archived = true;
+    }
+    pub fn restore(&mut self) {
+        self.is_archived = false;
+    }
 }
 
 pub struct MetabaseManager {
@@ -38,8 +50,15 @@ pub struct MetabaseManager {
 }
 
 impl MetabaseManager {
-    pub fn new() -> Self { Self { questions: Vec::new(), collections: Vec::new() } }
-    pub fn add_collection(&mut self, name: &str) { self.collections.push(name.to_string()); }
+    pub fn new() -> Self {
+        Self {
+            questions: Vec::new(),
+            collections: Vec::new(),
+        }
+    }
+    pub fn add_collection(&mut self, name: &str) {
+        self.collections.push(name.to_string());
+    }
     pub fn add_question(&mut self, q: MetabaseQuestion) -> Result<(), MetabaseError> {
         if !self.collections.contains(&q.collection) {
             return Err(MetabaseError::CollectionNotFound(q.collection.clone()));
@@ -48,7 +67,9 @@ impl MetabaseManager {
         Ok(())
     }
     pub fn get_question(&self, id: u32) -> Result<&MetabaseQuestion, MetabaseError> {
-        self.questions.iter().find(|q| q.id == id)
+        self.questions
+            .iter()
+            .find(|q| q.id == id)
             .ok_or(MetabaseError::QuestionNotFound(id))
     }
     pub fn active_questions(&self) -> Vec<&MetabaseQuestion> {
@@ -56,7 +77,11 @@ impl MetabaseManager {
     }
 }
 
-impl Default for MetabaseManager { fn default() -> Self { Self::new() } }
+impl Default for MetabaseManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -66,7 +91,13 @@ mod tests {
         // Arrange
         let mut mgr = MetabaseManager::new();
         mgr.add_collection("Marketing");
-        let q = MetabaseQuestion::new(1, "Monthly Active Users", "SELECT COUNT(*) FROM users WHERE last_login > NOW() - INTERVAL '30 days'", "Marketing").unwrap();
+        let q = MetabaseQuestion::new(
+            1,
+            "Monthly Active Users",
+            "SELECT COUNT(*) FROM users WHERE last_login > NOW() - INTERVAL '30 days'",
+            "Marketing",
+        )
+        .unwrap();
         // Act
         mgr.add_question(q).unwrap();
         // Assert
@@ -121,7 +152,10 @@ mod tests {
     #[test]
     fn test_empty_query_rejected_aaa() {
         // Arrange / Act / Assert
-        assert!(matches!(MetabaseQuestion::new(1, "Q", "   ", "C"), Err(MetabaseError::InvalidQuery(_))));
+        assert!(matches!(
+            MetabaseQuestion::new(1, "Q", "   ", "C"),
+            Err(MetabaseError::InvalidQuery(_))
+        ));
     }
 
     #[test]
@@ -141,8 +175,10 @@ mod tests {
         mgr.add_collection("A");
         mgr.add_collection("B");
         // Act
-        mgr.add_question(MetabaseQuestion::new(1, "Q1", "SELECT 1", "A").unwrap()).unwrap();
-        mgr.add_question(MetabaseQuestion::new(2, "Q2", "SELECT 2", "B").unwrap()).unwrap();
+        mgr.add_question(MetabaseQuestion::new(1, "Q1", "SELECT 1", "A").unwrap())
+            .unwrap();
+        mgr.add_question(MetabaseQuestion::new(2, "Q2", "SELECT 2", "B").unwrap())
+            .unwrap();
         // Assert
         assert_eq!(mgr.active_questions().len(), 2);
     }
@@ -152,9 +188,9 @@ mod tests {
         // Arrange
         let mut mgr = MetabaseManager::new();
         mgr.add_collection("C");
-        mgr.add_question(MetabaseQuestion::new(42, "Answer", "SELECT 42", "C").unwrap()).unwrap();
+        mgr.add_question(MetabaseQuestion::new(42, "Answer", "SELECT 42", "C").unwrap())
+            .unwrap();
         // Act / Assert
         assert_eq!(mgr.get_question(42).unwrap().name, "Answer");
     }
-
 }
