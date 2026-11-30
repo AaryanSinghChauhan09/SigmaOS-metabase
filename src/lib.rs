@@ -103,4 +103,58 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(MetabaseError::CollectionNotFound(_))));
     }
+
+    #[test]
+    fn test_question_restore_after_archive_aaa() {
+        // Arrange
+        let mut mgr = MetabaseManager::new();
+        mgr.add_collection("C");
+        let mut q = MetabaseQuestion::new(1, "Q", "SELECT 1", "C").unwrap();
+        q.archive();
+        mgr.add_question(q).unwrap();
+        // Act
+        mgr.questions[0].restore();
+        // Assert
+        assert_eq!(mgr.active_questions().len(), 1);
+    }
+
+    #[test]
+    fn test_empty_query_rejected_aaa() {
+        // Arrange / Act / Assert
+        assert!(matches!(MetabaseQuestion::new(1, "Q", "   ", "C"), Err(MetabaseError::InvalidQuery(_))));
+    }
+
+    #[test]
+    fn test_question_fields_preserved_aaa() {
+        // Arrange / Act
+        let q = MetabaseQuestion::new(9, "Name", "SELECT 1", "Col").unwrap();
+        // Assert
+        assert_eq!(q.id, 9);
+        assert_eq!(q.collection, "Col");
+        assert!(!q.is_archived);
+    }
+
+    #[test]
+    fn test_questions_across_collections_aaa() {
+        // Arrange
+        let mut mgr = MetabaseManager::new();
+        mgr.add_collection("A");
+        mgr.add_collection("B");
+        // Act
+        mgr.add_question(MetabaseQuestion::new(1, "Q1", "SELECT 1", "A").unwrap()).unwrap();
+        mgr.add_question(MetabaseQuestion::new(2, "Q2", "SELECT 2", "B").unwrap()).unwrap();
+        // Assert
+        assert_eq!(mgr.active_questions().len(), 2);
+    }
+
+    #[test]
+    fn test_get_question_by_id_aaa() {
+        // Arrange
+        let mut mgr = MetabaseManager::new();
+        mgr.add_collection("C");
+        mgr.add_question(MetabaseQuestion::new(42, "Answer", "SELECT 42", "C").unwrap()).unwrap();
+        // Act / Assert
+        assert_eq!(mgr.get_question(42).unwrap().name, "Answer");
+    }
+
 }
