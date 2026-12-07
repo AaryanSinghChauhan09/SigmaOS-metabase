@@ -112,8 +112,7 @@ fn main() {
             }
             ("question", "archive") | ("question", "restore") => {
                 if args.len() != 3 {
-                    return Err(format!("usage: sigmaos-metabase question {} <id>", args[1]))
-                        .into();
+                    return Err(format!("usage: sigmaos-metabase question {} <id>", args[1]));
                 }
                 let id: u32 = args[2].parse().map_err(|_| "invalid id".to_string())?;
                 let q = state
