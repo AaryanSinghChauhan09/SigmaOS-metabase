@@ -1,6 +1,6 @@
 ---
 name: sigmaos-metabase-maintenance
-description: Maintain SigmaOS-metabase (system): Metabase BI integration for SigmaOS
+description: "Maintain SigmaOS-metabase (system): Metabase BI integration for SigmaOS"
 ---
 
 # SigmaOS-metabase Maintenance & Parity Skill
