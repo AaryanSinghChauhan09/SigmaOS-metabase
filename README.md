@@ -24,8 +24,8 @@ GPL-3.0-or-later
 
 Related SigmaOS **bi-analytics** repositories:
 
-- [SigmaOS-apache-superset](../SigmaOS-apache-superset/README.md) — Apache Superset analytics integration for SigmaOS
-- [SigmaOS-grafana](../SigmaOS-grafana/README.md) — Grafana dashboard provisioning for SigmaOS
-- [SigmaOS-lightdash](../SigmaOS-lightdash/README.md) — Lightdash metric and explore management for SigmaOS
-- [SigmaOS-posthog](../SigmaOS-posthog/README.md) — PostHog product analytics management for SigmaOS
-- [SigmaOS-redash](../SigmaOS-redash/README.md) — Redash query and visualization management for SigmaOS
+- [SigmaOS-apache-superset](https://github.com/AaryanSinghChauhan09/SigmaOS-apache-superset) — Apache Superset analytics integration for SigmaOS
+- [SigmaOS-grafana](https://github.com/AaryanSinghChauhan09/SigmaOS-grafana) — Grafana dashboard provisioning for SigmaOS
+- [SigmaOS-lightdash](https://github.com/AaryanSinghChauhan09/SigmaOS-lightdash) — Lightdash metric and explore management for SigmaOS
+- [SigmaOS-posthog](https://github.com/AaryanSinghChauhan09/SigmaOS-posthog) — PostHog product analytics management for SigmaOS
+- [SigmaOS-redash](https://github.com/AaryanSinghChauhan09/SigmaOS-redash) — Redash query and visualization management for SigmaOS
