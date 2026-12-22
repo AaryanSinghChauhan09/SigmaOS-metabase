@@ -6,7 +6,7 @@ Metabase BI integration for SigmaOS
 
 SigmaOS-metabase is a SigmaOS component. **Category:** bi-analytics
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-metabase`
 
 **Depends on:** (none)
 
