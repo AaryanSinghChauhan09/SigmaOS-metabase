@@ -1,9 +1,9 @@
 # SigmaOS-metabase
 
 - **Description:** Metabase BI integration for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~359 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-metabase`
 
 ## CLI
